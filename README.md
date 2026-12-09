@@ -55,16 +55,20 @@ Then open `http://localhost:5000` and `http://localhost:5000/how-are-you` in a b
 ## The Dockerfile
 
 ```dockerfile
-FROM ubuntu
+FROM ubuntu:22.04
 
-RUN apt-get update
-RUN apt-get install -y python3-flask
+RUN apt-get update && \
+    apt-get install -y python3-flask && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 COPY app.py /opt/app.py
 
 ENV FLASK_APP=/opt/app.py
 
-ENTRYPOINT ["flask", "run", "--host=0.0.0.0"]
+EXPOSE 5000
+
+ENTRYPOINT ["python3", "-m", "flask", "run", "--host=0.0.0.0", "--port=5000"]
 ```
 
 Each instruction mirrors one of the manual steps above — making it easy to see how a Dockerfile is just an automated install script.
